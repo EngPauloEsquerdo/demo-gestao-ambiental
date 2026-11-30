@@ -2,6 +2,8 @@
 
 Demonstração de Paulo Esquerdo para acompanhar licenças, prazos e condicionantes com dados fictícios.
 
+[Abrir demonstração ao vivo](https://engpauloesquerdo.github.io/demo-gestao-ambiental/)
+
 ## Experimente
 
 - Filtre por tipo e situação ou busque pelo código, pelo título ou pelo empreendimento.
