@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demo de portfólio de Paulo Esquerdo para acompanhar licenças, condicionantes e prazos ambientais com dados fictícios.">
+  <title>Painel de Gestão Ambiental | Paulo Esquerdo</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#registros">Pular para os registros</a>
+  <header class="shell mast">
+    <a class="brand" href="https://github.com/EngPauloEsquerdo">Paulo Esquerdo</a>
+    <a class="quiet" href="https://github.com/EngPauloEsquerdo/demo-gestao-ambiental">Ver código no GitHub</a>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="titulo">
+      <div class="hero-text">
+        <p class="flag">Demo com dados fictícios</p>
+        <h1 id="titulo">Gestão ambiental</h1>
+        <p>Acompanhe licenças, vencimentos e condicionantes por empreendimento.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </section>
+    <section class="overview" aria-label="Resumo dos registros">
+      <article class="metric"><p>Licenças vigentes</p><strong id="active-total">0</strong></article>
+      <article class="metric attention"><p>Vencem em até 30 dias <span class="muted">(licenças e condicionantes)</span></p><strong id="soon-total">0</strong></article>
+      <article class="metric overdue"><p>Condicionantes atrasadas</p><strong id="late-total">0</strong></article>
+      <article class="metric complete"><p>Condicionantes concluídas</p><strong id="done-total">0</strong></article>
+    </section>
+    <section id="registros" class="panel" aria-labelledby="records-title">
+      <div class="panel-head">
+        <div><h2 id="records-title">Registros</h2><p>Ordenados pelo prazo mais próximo.</p></div>
+        <button id="reset" class="quiet reset" type="button" disabled>Restaurar exemplo</button>
+      </div>
+      <form class="controls" id="filters">
+        <label>Buscar <input id="search" type="search" placeholder="Empreendimento, título ou código" autocomplete="off"></label>
+        <label>Tipo
+          <select id="kind"><option value="">Todos os tipos</option><option value="license">Licenças</option><option value="condition">Condicionantes</option></select>
+        </label>
+        <label>Situação
+          <select id="status">
+            <option value="">Todas</option><option value="future">No prazo</option>
+            <option value="soon">Vence em breve</option><option value="late">Em atraso</option><option value="done">Concluída</option>
+          </select>
+        </label>
+      </form>
+      <p class="result-count" id="result-count" role="status"></p>
+      <div class="table" role="region" aria-label="Registros de gestão ambiental">
+        <table>
+          <thead><tr><th scope="col">Registro</th><th scope="col">Empreendimento</th><th scope="col">Prazo</th><th scope="col">Situação</th><th scope="col">Ação</th></tr></thead>
+          <tbody id="records"></tbody>
+        </table>
+      </div>
+      <p id="empty" class="empty" hidden>Nenhum registro corresponde aos filtros.</p>
+      <p class="sr-only" id="feedback" role="status"></p>
+    </section>
+    <footer class="foot">
+      <span>As alterações ficam neste navegador.</span>
+      <a href="https://github.com/EngPauloEsquerdo">Portfólio de Paulo Esquerdo</a>
+    </footer>
+  </main>
+</body>
+</html>
